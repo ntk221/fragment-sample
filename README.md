@@ -1,4 +1,4 @@
-# Fragment Masking Demo
+# Fragment Demo
 
 GitHub の **PR Files Changed 画面** を題材に、Prop Drilling の問題と Fragment Colocation + Fragment Masking による解決を実際のコードで示します。
 
@@ -110,4 +110,3 @@ pnpm storybook
 ```
 
 各コンポーネントの Story が用意されており、Fragment Masking 適用後のコンポーネントを個別に確認できます。
-# fragment-sample
