@@ -1,0 +1,73 @@
+scalar DateTime
+
+type Query {
+  repository(owner: String!, name: String!): Repository
+}
+
+type Repository {
+  pullRequest(number: Int!): PullRequest
+}
+
+type PullRequest {
+  id: ID!
+  number: Int!
+  title: String!
+  files(first: Int): PullRequestChangedFileConnection!
+  reviewThreads(first: Int): PullRequestReviewThreadConnection!
+}
+
+type PullRequestChangedFileConnection {
+  nodes: [PullRequestChangedFile!]!
+}
+
+type PullRequestChangedFile {
+  path: String!
+  additions: Int!
+  deletions: Int!
+  changeType: FileChangeType!
+  patch: String!
+}
+
+enum FileChangeType {
+  ADDED
+  DELETED
+  MODIFIED
+  RENAMED
+}
+
+type PullRequestReviewThreadConnection {
+  nodes: [PullRequestReviewThread!]!
+}
+
+type PullRequestReviewThread {
+  id: ID!
+  path: String!
+  line: Int!
+  isResolved: Boolean!
+  isOutdated: Boolean!
+  comments(first: Int): PullRequestReviewCommentConnection!
+}
+
+type PullRequestReviewCommentConnection {
+  nodes: [PullRequestReviewComment!]!
+}
+
+type PullRequestReviewComment {
+  id: ID!
+  body: String!
+  bodyHTML: String!
+  diffHunk: String!
+  path: String!
+  line: Int!
+  createdAt: DateTime!
+  author: User!
+}
+
+type User {
+  id: ID!
+  login: String!
+  avatarUrl: String!
+  email: String!
+  bio: String!
+  company: String!
+}
